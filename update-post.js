@@ -91,3 +91,79 @@ function addCustomField() {
     fieldWrapper.appendChild(removeBtn);
     customFieldsContainer.appendChild(fieldWrapper);
 }
+
+// Event listener for updating the post
+updatePostForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    // Collect and validate post data.
+    const postData = {
+        id: currentPostId,
+        userId: Number(userId.value),
+        title: title.value,
+        body: body.value
+    };
+    const customFields = customFieldsContainer.querySelectorAll('.custom-field');
+    for (const field of customFields) {
+        const key = field.querySelector('.custom-key').value.trim();
+        const value = field.querySelector('.custom-value').value;
+        // Validate and append the custom property.
+        if (!key) {
+            alert('Custom field name cannot be empty.');
+            return;
+        }
+
+        if (Object.hasOwn(postData, key)) {
+            alert(`Field "${key}" already exists.`);
+            return;
+        }
+
+        if (['__proto__', 'constructor', 'prototype'].includes(key)) {
+            alert(`Field "${key}" is not allowed.`);
+            return;
+        }
+        postData[key] = value;
+    }
+    updatePost(postData);
+});
+
+/**
+ * Updates an existing post using the JSONPlaceholder API.
+ * Includes standard post properties and custom fields.
+ *
+ * @author M Nabeel Arshad
+ * @param {Object} postData - The updated post data.
+ * @returns {Promise<void>}
+ */
+async function updatePost(postData) {
+    updatePostBtn.disabled = true;
+    fetchPostBtn.disabled = true;
+    updatePostBtn.textContent = 'Updating...';
+    try {
+        const response = await fetch(`${serverUrl}${postData.id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(postData)
+        });
+        if (!response.ok) {
+            throw new Error(
+                `Unable to update post. HTTP status: ${response.status}`
+            );
+        }
+        const res = await response.json();
+        responseContainer.textContent = JSON.stringify(
+            res,
+            null,
+            2
+        );
+    } catch (error) {
+        console.error('Error updating post:', error);
+        responseContainer.textContent = `Error updating post: ${error.message}`;
+    } finally {
+        updatePostBtn.disabled = false;
+        fetchPostBtn.disabled = false;
+        updatePostBtn.textContent = 'Update Post';
+    }
+}
