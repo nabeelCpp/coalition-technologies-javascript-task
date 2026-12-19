@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <title>Update Post</title>
+</head>
+
+<body>
+    <!-- Section to fetch a post by its ID -->
+    <div id="fetch-post">
+        <label for="postId">Post ID:</label>
+        <input type="number" id="postId" name="post-id" required>
+        <button type="button" id="fetchPostBtn">Fetch Post</button>
+    </div>
+    <!-- Section to update a post -->
+     <div>
+         <form id="update-post-form" hidden>
+            <h3>Update Post</h3>
+            <hr>
+            <label for="userId">User ID:</label>
+            <input type="number" id="userId" name="user-id" required><br><br>
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required><br><br>
+            <label for="body">Body:</label>
+            <textarea id="body" name="body" required></textarea><br><br>
+            <h3>Custom Fields</h3>
+            <div id="customFieldsContainer"></div>
+            <button type="button" id="addCustomFieldBtn">
+                Add Custom Field
+            </button>
+            <button type="submit" id="updatePostBtn">
+                Update Post
+            </button>
+        </form>
+    </div>
+    <!-- Section to display API response -->
+    <h3>API Response</h3>
+    <pre id="responseContainer"></pre>
+
+    <script src="update-post.js"></script>
+</body>
+
+</html>
