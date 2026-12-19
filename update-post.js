@@ -54,3 +54,40 @@ async function fetchPostById(id) {
     fetchPostBtn.disabled = false;
   }
 }
+
+
+// Event listener for adding a custom field
+addCustomFieldBtn.addEventListener('click', function () {
+    addCustomField();
+});
+
+/**
+ * Add a custom field to the form.
+ * @author M Nabeel Arshad
+ * @returns {void}
+ */
+function addCustomField() {
+    const fieldWrapper = document.createElement('div');
+    fieldWrapper.className = 'custom-field';
+    const fieldNameInput = document.createElement('input');
+    fieldNameInput.className = 'custom-key';
+    fieldNameInput.required = true;
+    fieldNameInput.type = 'text';
+    fieldNameInput.placeholder = 'Field Name';
+    const fieldValueInput = document.createElement('input');
+    fieldValueInput.className = 'custom-value';
+    fieldValueInput.required = true;
+    fieldValueInput.type = 'text';
+    fieldValueInput.placeholder = 'Field Value';
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.textContent = 'Remove';
+    // Event listener for removing the custom field
+    removeBtn.addEventListener('click', function () {
+        customFieldsContainer.removeChild(fieldWrapper);
+    });
+    fieldWrapper.appendChild(fieldNameInput);
+    fieldWrapper.appendChild(fieldValueInput);
+    fieldWrapper.appendChild(removeBtn);
+    customFieldsContainer.appendChild(fieldWrapper);
+}
